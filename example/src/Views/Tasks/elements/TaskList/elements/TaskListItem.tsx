@@ -1,4 +1,4 @@
-import { type TaskModel } from '../../../../../models/TaskModel';
+import { type TaskModel } from '../../../../../store/models';
 import { Button, Text, View } from 'react-native';
 import styles from './TaskListItem.styles';
 
@@ -7,7 +7,7 @@ type Props = {
   onDonePress: (task: TaskModel) => void;
 };
 
-export default function TaskListItem({ task, onDonePress }: Props) {
+export function TaskListItem({ task, onDonePress }: Props) {
   const textStyle = task.isCompleted
     ? styles.textCompleted
     : styles.textDefault;

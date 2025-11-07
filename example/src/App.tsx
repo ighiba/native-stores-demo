@@ -1,6 +1,9 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import Tasks from '../../src/Views/Tasks/Tasks';
+import { TasksView } from './Views/Tasks/Tasks';
+import { StoreSingleton } from './store/store';
+
+StoreSingleton.initStore();
 
 const Stack = createNativeStackNavigator();
 
@@ -10,7 +13,7 @@ export default function App() {
       <Stack.Navigator>
         <Stack.Screen
           name="Tasks"
-          component={Tasks}
+          component={TasksView}
           options={{ title: 'Tasks' }}
         />
       </Stack.Navigator>
