@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "native-stores-demo": ["./src/index"]
+      "native-stores-demo": ["./src/index"],
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
