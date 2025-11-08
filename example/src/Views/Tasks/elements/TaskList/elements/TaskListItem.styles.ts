@@ -16,13 +16,13 @@ const styles = StyleSheet.create({
   },
   textDefault: {
     flex: 1,
-    marginLeft: 20,
+    marginLeft: 5,
     fontSize: 20,
     color: 'black',
   },
   textCompleted: {
     flex: 1,
-    marginLeft: 20,
+    marginLeft: 5,
     fontSize: 20,
     color: 'gray',
     opacity: 0.5,

@@ -1,12 +1,16 @@
-#import "NativeStoresDemo.h"
+#import "NativeAppModule.h"
+#import "NativeStoresDemo-Swift.h"
+#import "TasksStore.h"
 
 @implementation NativeStoresDemo
 RCT_EXPORT_MODULE()
 
-- (NSNumber *)multiply:(double)a b:(double)b {
-    NSNumber *result = @(a * b);
+- (void)saveTask:(JS::NativeNativeStoresDemo::Task &)task {
+  SaveTask(task);
+}
 
-    return result;
+- (void)removeTask:(nonnull NSString *)taskId {
+  RemoveTask(taskId);
 }
 
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:

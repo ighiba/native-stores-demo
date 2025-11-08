@@ -1,5 +1,4 @@
-import { type TaskModel } from '../../store/models';
-import React, { useCallback, useLayoutEffect, useMemo } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { Button, View } from 'react-native';
 import { TaskList } from './elements/TaskList/TaskList';
 import styles from './Tasks.styles';
@@ -18,15 +17,25 @@ interface IProps {
 }
 
 function Tasks({ navigation }: IProps) {
-  const tasksStore = useMemo(() => StoreSingleton.store.tasksStore, []);
+  const tasksStore = useMemo(() => StoreSingleton.store, []);
+
+  const [taskCreatedCount, setTaskCount] = useState(0);
 
   const handleAddTask = useCallback(() => {
-    tasksStore.createTask(`Task ${tasksStore.list.length + 1}`);
-  }, [tasksStore]);
+    tasksStore.createTask(`Task ${taskCreatedCount}`);
+    setTaskCount(taskCreatedCount + 1);
+  }, [tasksStore, taskCreatedCount]);
 
   const handleToggleTask = useCallback(
-    (task: TaskModel) => {
-      tasksStore.toggleTask(task.id);
+    (taskId: string) => {
+      tasksStore.toggleTask(taskId);
+    },
+    [tasksStore]
+  );
+
+  const handleRemoveTask = useCallback(
+    (taskId: string) => {
+      tasksStore.removeTask(taskId);
     },
     [tasksStore]
   );
@@ -48,6 +57,7 @@ function Tasks({ navigation }: IProps) {
       <TaskList
         tasks={Array.from(tasksStore.tasks.values())}
         onDonePress={handleToggleTask}
+        onRemovePress={handleRemoveTask}
       />
     </View>
   );

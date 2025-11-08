@@ -1,14 +1,7 @@
 import { makeAutoObservable, ObservableMap } from 'mobx';
 import type { TaskModel } from './models';
 import { createTask } from './helpers';
-
-export class RootStore {
-  tasksStore = new TasksStore();
-
-  constructor() {
-    makeAutoObservable(this);
-  }
-}
+import { NativeStoresDemo } from '../../../src/NativeNativeStoresDemo';
 
 export class TasksStore {
   tasks = new ObservableMap<string, TaskModel>();
@@ -22,7 +15,7 @@ export class TasksStore {
   }
 
   get remainingCount(): number {
-    return this.list.filter((t) => !t.isCompleted).length;
+    return this.list.filter((task) => !task.isCompleted).length;
   }
 
   saveTask(task: TaskModel) {
@@ -40,20 +33,25 @@ export class TasksStore {
     if (!task) return;
     task.toggle();
   }
+
+  removeTask(id: string) {
+    this.tasks.delete(id);
+    NativeStoresDemo.removeTask(id);
+  }
 }
 
 export class StoreSingleton {
-  private static _store?: RootStore;
+  private static _store?: TasksStore;
 
   public static initStore() {
     if (!StoreSingleton._store) {
-      StoreSingleton._store = new RootStore();
+      StoreSingleton._store = new TasksStore();
     }
 
     return StoreSingleton._store;
   }
 
-  static get store(): RootStore {
-    return StoreSingleton._store as RootStore;
+  static get store(): TasksStore {
+    return StoreSingleton._store as TasksStore;
   }
 }

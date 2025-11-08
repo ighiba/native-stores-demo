@@ -1,16 +1,38 @@
+import { useCallback } from 'react';
 import { type TaskModel } from '../../../../store/models';
 import { FlatList } from 'react-native';
 import { TaskListItem } from './elements/TaskListItem';
 import styles from './TaskList.styles';
 
-type Props = {
+interface IProps {
   tasks: TaskModel[];
-  onDonePress: (task: TaskModel) => void;
-};
+  onDonePress: (taskId: string) => void;
+  onRemovePress: (taskId: string) => void;
+}
 
-export function TaskList({ tasks, onDonePress }: Props) {
+export function TaskList({ tasks, onDonePress, onRemovePress }: IProps) {
+  const handleDoneTask = useCallback(
+    (taskId: string) => {
+      onDonePress(taskId);
+    },
+    [onDonePress]
+  );
+
+  const handleRemoveTask = useCallback(
+    (taskId: string) => {
+      onRemovePress(taskId);
+    },
+    [onRemovePress]
+  );
+
   const renderItem = ({ item }: { item: TaskModel }) => {
-    return <TaskListItem task={item} onDonePress={onDonePress} />;
+    return (
+      <TaskListItem
+        task={item}
+        onDonePress={handleDoneTask}
+        onRemovePress={handleRemoveTask}
+      />
+    );
   };
 
   return (

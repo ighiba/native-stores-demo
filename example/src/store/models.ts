@@ -1,13 +1,14 @@
 import { autorun, makeAutoObservable } from 'mobx';
+import { NativeStoresDemo } from '../../../src/NativeNativeStoresDemo';
 
 export class TaskModel {
-  /** ID of the task **/
+  /** ID of the task */
   id: string;
 
-  /** Title of the task **/
+  /** Title of the task */
   title: string;
 
-  /** Whether the task is completed **/
+  /** Whether the task is completed */
   isCompleted: boolean;
 
   /** Timestamp of the task creation */
@@ -35,9 +36,12 @@ export class TaskModel {
   }
 
   private syncData() {
-    // NativeDealsModule.saveCategory({
-    //   id: this.id,
-    //   name: this.name,
-    // })
+    console.log(`[RN] Sync data ID: ${this.id}, title: ${this.title}`);
+    NativeStoresDemo.saveTask({
+      id: this.id,
+      title: this.title,
+      isCompleted: this.isCompleted,
+      createdAt: this.createdAt,
+    });
   }
 }

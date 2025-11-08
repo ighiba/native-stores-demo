@@ -1,5 +1,9 @@
-import NativeStoresDemo from './NativeNativeStoresDemo';
+import { NativeStoresDemo, type Task } from './NativeNativeStoresDemo';
 
-export function multiply(a: number, b: number): number {
-  return NativeStoresDemo.multiply(a, b);
+export function saveTask(task: Task): void {
+  NativeStoresDemo.saveTask(task);
+}
+
+export function removeTask(id: string): void {
+  NativeStoresDemo.removeTask(id);
 }
